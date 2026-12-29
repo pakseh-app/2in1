@@ -141,6 +141,38 @@
   @media (prefers-reduced-motion:reduce){.ps-sidebar,.ps-side-overlay{transition:none}}
   @media print{.ps-sidebar,.ps-side-overlay{display:none!important}}
 
+
+  /* Undang Teman 3.0.23 */
+  .ps-side-nav{flex-wrap:wrap}
+  .ps-side-nav button{flex:1 1 40%;position:relative}
+  .ps-side-nav button.ps-undang-ada-notif::after{content:'';position:absolute;
+    top:6px;right:8px;width:10px;height:10px;border-radius:50%;
+    background:#f59e0b;border:2px solid #fff;box-shadow:0 0 0 2px rgba(245,158,11,.4)}
+  .ps-undang-box{border:2px solid rgba(168,85,247,.45);border-radius:16px;
+    padding:14px;margin:10px 0;background:linear-gradient(150deg,rgba(168,85,247,.14),rgba(219,39,119,.10))}
+  .ps-undang-label{font-size:11px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;opacity:.8}
+  .ps-undang-kode{font-size:24px;font-weight:800;letter-spacing:.04em;color:#7c3aed;margin:2px 0}
+  html[data-theme="dark"] .ps-undang-kode{color:#d8b4fe}
+  .ps-undang-link{font-size:12.5px;word-break:break-all;opacity:.9;margin:2px 0 10px}
+  .ps-undang-row{display:flex;gap:8px;flex-wrap:wrap}
+  .ps-undang-row button,.ps-undang-row a{flex:1;padding:11px 6px;border-radius:12px;
+    cursor:pointer;border:0;font:inherit;font-size:13px;font-weight:800;
+    text-align:center;text-decoration:none;color:#fff;
+    background:linear-gradient(135deg,#9333ea,#db2777);box-shadow:0 4px 0 #9d174d}
+  .ps-undang-row a.ps-undang-wa{background:linear-gradient(135deg,#22c55e,#16a34a);
+    box-shadow:0 4px 0 #15803d}
+  .ps-undang-row button.ghost{background:rgba(168,85,247,.16);color:inherit;
+    box-shadow:none;border:2px solid rgba(168,85,247,.45)}
+  .ps-undang-notif{border:2px solid rgba(245,158,11,.65);border-radius:14px;
+    padding:11px 13px;margin:10px 0;background:rgba(245,158,11,.14);
+    font-size:13.5px;line-height:1.55}
+  .ps-undang-item{border:2px solid rgba(168,85,247,.35);border-radius:13px;
+    padding:9px 12px;margin:8px 0;background:rgba(255,255,255,.5);font-size:13.5px}
+  html[data-theme="dark"] .ps-undang-item{background:rgba(255,255,255,.06)}
+  .ps-undang-badge{display:inline-block;padding:1px 8px;border-radius:999px;
+    font-size:11px;font-weight:800;background:linear-gradient(135deg,#9333ea,#db2777);color:#fff}
+
   /* Ajakan download kini panel di dalam halaman (kolom tools
      kedua sisi), bukan bar melayang menutupi kanvas. */
 </style>
@@ -184,6 +216,7 @@
     <button type="button" role="tab" data-ps-tab="tentang" aria-selected="true">Tentang Aplikasi</button>
     <button type="button" role="tab" data-ps-tab="versi" aria-selected="false">Versi Aplikasi</button>
     <button type="button" role="tab" data-ps-tab="langganan" aria-selected="false">Cara Berlangganan</button>
+    <button type="button" role="tab" data-ps-tab="undang" aria-selected="false">Undang Teman</button>
   </nav>
   <div class="ps-side-body">
     <section data-ps-panel="tentang">
@@ -210,7 +243,11 @@
     </section>
     <section data-ps-panel="versi" hidden>
       <h3>Versi Aplikasi</h3>
-      <div class="ps-ver"><span class="num">3.0.22</span><span>PSstudio — Versi Web</span></div>
+      <div class="ps-ver"><span class="num">3.0.23</span><span>PSstudio — Versi Web</span></div>
+      <h3>Catatan versi 3.0.23</h3>
+      <ul>
+        <li>Baru: Undang Teman — tiap pengguna dapat kode dan link undangan sendiri di menu Undang Teman, bisa disalin dan dibagikan via WhatsApp. Teman yang berlangganan memakai kodemu memberi kamu bonus +7 hari (1 Bulan), +14 (3 Bulan), +30 (6 Bulan), atau +60 (1 Tahun), dan temanmu dapat +3 hari. Belum PRO boleh mengundang, bonus tersimpan dan otomatis aktif saat berlangganan; pemberitahuan dan riwayat bonus ada di menu Undang Teman</li>
+      </ul>
       <h3>Catatan versi 3.0.22</h3>
       <ul>
         <li>Kalender Maker super: layout foto bebas Custom 1 Besar + 6 Kecil dan Banyak Foto (susunan, lebar, jarak, posisi dan ukuran tiap kotak bisa digeser/diatur bebas), warna gradasi manual awal/akhir dengan bentuk (Lurus, Lingkaran, Melengkung, Cermin) dan arah/sudut 0-360 derajat yang bisa disesuaikan, warna latar dan teks tanggal manual, pilihan font, tanggal merah/libur bisa diatur, teks bebas, dan stiker/bentuk ringan yang bisa diseret bebas, 6 tema Modern bawaan, ditambah 72 template kalender unduhan (Modern Minimal, Gradasi Warna, Elegan Mewah, Alam & Pastel, Gelap & Neon, Anak & Ceria) yang diunduh sekali saat memilih lalu tersimpan di cache, dan minimalis bersih dengan tipografi besar, ruang putih, gradasi lembut, kartu membulat, dan aksen garis tipis</li>
@@ -329,6 +366,41 @@
       </ol>
       <a class="ps-wa-btn" href="https://wa.me/6285156028912?text=Halo%20Pakseh%2C%20saya%20mau%20berlangganan%20PSstudio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Berlangganan via WhatsApp</a>
           <a class="ps-wa-btn" style="background:linear-gradient(120deg,#7c3aed,#db2777);margin-top:10px" href="https://wa.me/6285156028912?text=Halo%20Pakseh%2C%20saya%20mau%20download%20aplikasi%20PSstudio%20Windows%20(trial%207%20hari%20fitur%20penuh).%20Mohon%20tautan%20unduhannya." target="_blank" rel="noopener" data-ps-download title="Minta tautan unduhan aplikasi Windows lewat WhatsApp">⬇ Download PSstudio Windows — Trial 7 Hari</a>
+    </section>
+
+    <section data-ps-panel="undang" hidden>
+      <h3>Undang Teman, Dapat Bonus Hari PRO</h3>
+      <p>Bagikan kode atau link undanganmu. Setiap teman yang berlangganan
+      memakai kodemu, kamu dapat bonus masa aktif dan temanmu dapat
+      <strong>+3 hari</strong>. Belum PRO juga boleh mengundang — bonus
+      tersimpan dan otomatis aktif saat kamu berlangganan.</p>
+      <div class="ps-undang-notif" id="psUndangNotif" hidden></div>
+      <div class="ps-undang-box">
+        <div class="ps-undang-label">Kode Undangan Kamu</div>
+        <div class="ps-undang-kode" id="psUndangKode">Memuat…</div>
+        <div class="ps-undang-link" id="psUndangLink"></div>
+        <div class="ps-undang-row">
+          <button type="button" id="psUndangSalinKode">Salin Kode</button>
+          <button type="button" class="ghost" id="psUndangSalinLink">Salin Link</button>
+        </div>
+        <div class="ps-undang-row" style="margin-top:8px">
+          <a class="ps-undang-wa" id="psUndangBagikan" href="https://wa.me/" target="_blank" rel="noopener">Bagikan via WhatsApp</a>
+          <button type="button" class="ghost" id="psUndangSegarkan">Segarkan</button>
+        </div>
+      </div>
+      <p id="psUndangStatus" role="status">Memuat status undangan…</p>
+      <p id="psUndangDiundang" hidden></p>
+      <h3>Bonus Kamu</h3>
+      <div class="ps-pack">
+        <div class="pk-row"><span>Teman ambil 1 Bulan</span><strong>+7 hari</strong></div>
+        <div class="pk-row"><span>Teman ambil 3 Bulan</span><strong>+14 hari</strong></div>
+        <div class="pk-row"><span>Teman ambil 6 Bulan</span><strong>+30 hari</strong></div>
+        <div class="pk-row"><span>Teman ambil 1 Tahun</span><strong>+60 hari</strong></div>
+        <div class="pk-note">Bonus keluar sesudah teman benar-benar bayar dan
+        kode lisensinya dibuat. Bonus undangan hanya sekali per pelanggan baru.</div>
+      </div>
+      <h3>Riwayat Undangan</h3>
+      <div id="psUndangRiwayat"><p><small>Memuat riwayat…</small></p></div>
     </section>
   </div>
   <div class="ps-side-foot">created by. Pakseh</div>
@@ -725,7 +797,7 @@ function psSegarkanTeksTrial(){
     return fetch(server+path,{method:'POST',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({code:code,deviceId:deviceId(),
-          deviceName:deviceName(),appVersion:'web-'+((document.querySelector('.ps-ver .num')||{}).textContent||'3.0.22')}),
+          deviceName:deviceName(),appVersion:'web-'+((document.querySelector('.ps-ver .num')||{}).textContent||'3.0.23')}),
         signal:ctrl?ctrl.signal:undefined})
       .then(function(r){
         if(timer)clearTimeout(timer);
@@ -905,7 +977,7 @@ function psSegarkanTeksTrial(){
       fetch(server+'/api/stats/'+jenis,{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({deviceId:deviceId(),platform:'web',
-          appVersion:((document.querySelector('.ps-ver .num')||{}).textContent||'3.0.22'),status:status}),
+          appVersion:((document.querySelector('.ps-ver .num')||{}).textContent||'3.0.23'),status:status}),
         keepalive:true,signal:ctrl?ctrl.signal:undefined
       }).then(function(){if(timer)clearTimeout(timer)})
         .catch(function(){if(timer)clearTimeout(timer)});
@@ -923,5 +995,250 @@ function psSegarkanTeksTrial(){
 })();
 </script>
 
+<script>
+/* Undang Teman PSstudio 3.0.23 (shell sidebar, web + desktop).
+   Tiap pengguna dapat kode undangan sendiri dari server lisensi,
+   termasuk belum PRO: bonus tersimpan dan aktif otomatis saat ia
+   berlangganan. Link undangan (?undang=UNDANG-XXXXXX) membuat
+   pesan WhatsApp berlangganan otomatis berisi kode pengundang.
+   Rahasia akun undangan hanya di perangkat ini; server menyimpan
+   hash-nya. Di desktop, kode lisensi tidak pernah ke renderer:
+   proses utama yang menghubungkan akun undangan ke member. */
+(function(){
+  var SERVER='https://psstudio-license.akunpublik1995.workers.dev';
+  try{
+    var q=new URLSearchParams(location.search);
+    var srv=q.get('psLicenseServer')||'';
+    if(/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(srv))SERVER=srv;
+  }catch(e){}
+  var KEY_SECRET='psstudio-undang-secret';
+  var KEY_DIUNDANG='psstudio-diundang-oleh';
+  var KEY_CACHE='psstudio-undang-cache';
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function secret(){
+    var s=lsGet(KEY_SECRET);
+    if(s&&/^[A-Za-z0-9._-]{24,128}$/.test(s))return s;
+    var acak='';
+    try{acak=crypto.randomUUID().replace(/-/g,'')+crypto.randomUUID().replace(/-/g,'')}
+    catch(e){for(var i=0;i<48;i++)acak+='0123456789abcdef'[Math.floor(Math.random()*16)]}
+    s='undang_'+acak;
+    lsSet(KEY_SECRET,s);
+    return s;
+  }
+  function normalKode(v){
+    var raw=String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    var m=raw.match(/^(?:UNDANG)?([A-Z0-9]{6})$/);
+    return m?'UNDANG-'+m[1]:'';
+  }
+  /* Link undangan yang dibuka teman: simpan kode pengundang. */
+  try{
+    var dariLink=normalKode(new URLSearchParams(location.search).get('undang'));
+    if(dariLink)lsSet(KEY_DIUNDANG,dariLink);
+  }catch(e){}
+  function diundangOleh(){return normalKode(lsGet(KEY_DIUNDANG))}
+
+  /* Pesan WA berlangganan otomatis berisi kode pengundang:
+     tulis ulang tautan wa.me Pakseh di shell dan kedua iframe
+     (dialog kunci PRO membuat tautan baru, jadi diulang berkala). */
+  function tulisUlangWaDi(doc){
+    var kode=diundangOleh();
+    if(!kode||!doc)return;
+    doc.querySelectorAll('a[href*="wa.me/6285156028912"]').forEach(function(a){
+      try{
+        var u=new URL(a.href);
+        var teks=u.searchParams.get('text')||'';
+        if(!/berlangganan/i.test(teks))return;
+        if(teks.indexOf(kode)>=0)return;
+        teks=teks.replace(/\s+$/,'')+
+          ' Saya diundang oleh teman dengan kode '+kode+'.';
+        u.searchParams.set('text',teks);
+        a.href=u.toString();
+      }catch(e){}
+    });
+  }
+  function tulisUlangWa(){
+    tulisUlangWaDi(document);
+    document.querySelectorAll('.frame').forEach(function(f){
+      try{tulisUlangWaDi(f.contentDocument)}catch(e){}
+    });
+  }
+  tulisUlangWa();
+  setInterval(tulisUlangWa,1500);
+  document.querySelectorAll('.frame').forEach(function(f){
+    f.addEventListener('load',function(){setTimeout(tulisUlangWa,300)});
+  });
+
+  var els={
+    tab:document.querySelector('[data-ps-tab="undang"]'),
+    kode:document.getElementById('psUndangKode'),
+    link:document.getElementById('psUndangLink'),
+    salinKode:document.getElementById('psUndangSalinKode'),
+    salinLink:document.getElementById('psUndangSalinLink'),
+    bagikan:document.getElementById('psUndangBagikan'),
+    status:document.getElementById('psUndangStatus'),
+    notif:document.getElementById('psUndangNotif'),
+    riwayat:document.getElementById('psUndangRiwayat'),
+    diundang:document.getElementById('psUndangDiundang'),
+    segarkan:document.getElementById('psUndangSegarkan')
+  };
+  if(!els.kode)return;
+  var dataTerakhir=null;
+  try{dataTerakhir=JSON.parse(lsGet(KEY_CACHE)||'null')}catch(e){}
+
+  function tanggal(ms){
+    try{return new Date(ms).toLocaleDateString('id-ID',
+      {day:'numeric',month:'long',year:'numeric'})}
+    catch(e){return ''}
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function kodeLisensiWeb(){
+    try{
+      var d=JSON.parse(lsGet('psstudio-web-license')||'null');
+      return d&&d.code?d.code:null;
+    }catch(e){return null}
+  }
+  function panggil(path,body){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},12000):null;
+    return fetch(SERVER+path,{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){
+        if(timer)clearTimeout(timer);
+        return r.json().catch(function(){return null})
+          .then(function(d){return {status:r.status,data:d}});
+      })
+      .catch(function(err){if(timer)clearTimeout(timer);throw err});
+  }
+  function ambilStatus(){
+    /* Desktop: proses utama menambahkan kode lisensi tersimpan
+       supaya akun undangan terhubung ke member + bonus tersimpan
+       aktif. Web: kode lisensi browser ini yang dipakai. */
+    if(window.psstudioDesktop&&window.psstudioDesktop.referralStatus){
+      return window.psstudioDesktop.referralStatus(secret())
+        .then(function(d){return {status:d&&d.ok?200:0,data:d}});
+    }
+    return panggil('/api/referral/register',
+      {secret:secret(),licenseCode:kodeLisensiWeb()});
+  }
+  function tampilkan(d){
+    dataTerakhir=d;
+    lsSet(KEY_CACHE,JSON.stringify(d));
+    els.kode.textContent=d.code;
+    els.link.textContent=d.link;
+    var teksBagikan='Halo, coba PSstudio untuk cetak polaroid, pas foto, '+
+      'kartu nama, kalender, lanyard, CV, dan dokumen. Berlangganan lewat '+
+      'link undanganku ini, kamu dapat bonus +3 hari: '+d.link+
+      ' (kode undangan: '+d.code+')';
+    els.bagikan.href='https://wa.me/?text='+encodeURIComponent(teksBagikan);
+    var status=[];
+    if(d.linked){
+      status.push('Akun undangan terhubung'+(d.memberName?' ke '+d.memberName:'')+'.');
+      if(d.licenseEndsAt)status.push('Masa aktif PRO sampai '+tanggal(d.licenseEndsAt)+'.');
+    }else{
+      status.push('Belum PRO juga boleh mengundang: bonus tersimpan dan '+
+        'otomatis aktif saat kamu berlangganan.');
+    }
+    status.push('Teman berlangganan: '+d.totalInvited+
+      ' · bonus tersimpan: '+d.storedDays+' hari'+
+      ' · bonus sudah aktif: '+d.activeDays+' hari.');
+    els.status.textContent=status.join(' ');
+    /* Pemberitahuan bonus masuk. */
+    if(d.unseen&&d.unseen.length){
+      els.notif.hidden=false;
+      els.notif.innerHTML=d.unseen.map(function(u){
+        return '🎉 Temanmu <strong>'+esc(u.invitedName)+'</strong> sudah '+
+          'berlangganan paket '+esc(u.planLabel)+'. Kamu dapat bonus <strong>+'+
+          u.bonusDays+' hari</strong>'+
+          (u.status==='aktif'
+            ?(d.licenseEndsAt?', masa aktifmu sekarang sampai '+tanggal(d.licenseEndsAt):'')+'.'
+            :' tersimpan, aktif otomatis saat kamu berlangganan.');
+      }).join('<br>');
+      if(els.tab)els.tab.classList.add('ps-undang-ada-notif');
+    }else{
+      els.notif.hidden=true;
+      if(els.tab)els.tab.classList.remove('ps-undang-ada-notif');
+    }
+    if(d.history&&d.history.length){
+      els.riwayat.innerHTML=d.history.map(function(h){
+        var label=h.status==='aktif'?'Aktif':h.status==='tersimpan'?'Tersimpan':'Batal';
+        return '<div class="ps-undang-item"><strong>'+esc(h.invitedName)+'</strong> · '+
+          esc(h.planLabel)+' · bonus +'+h.bonusDays+' hari · '+
+          '<span class="ps-undang-badge">'+label+'</span>'+
+          '<br><small>'+tanggal(h.createdAt)+'</small></div>';
+      }).join('');
+    }else{
+      els.riwayat.innerHTML='<p><small>Belum ada teman yang berlangganan '+
+        'lewat kode undanganmu. Bagikan link di atas ke teman yang punya '+
+        'usaha cetak foto.</small></p>';
+    }
+    var oleh=diundangOleh();
+    if(oleh&&oleh!==d.code){
+      els.diundang.hidden=false;
+      els.diundang.textContent='Kamu diundang oleh teman dengan kode '+oleh+
+        '. Kode itu otomatis ikut di pesan WhatsApp saat kamu berlangganan, '+
+        'dan kamu dapat bonus +3 hari.';
+    }else els.diundang.hidden=true;
+  }
+  function tandaiDilihat(d){
+    if(!d||!d.unseen||!d.unseen.length)return;
+    panggil('/api/referral/seen',
+      {secret:secret(),ids:d.unseen.map(function(u){return u.id})})
+      .catch(function(){});
+  }
+  var sedang=false;
+  function segarkan(tandai){
+    if(sedang)return;
+    sedang=true;
+    ambilStatus().then(function(h){
+      sedang=false;
+      if(h.data&&h.data.ok){
+        tampilkan(h.data);
+        if(tandai)tandaiDilihat(h.data);
+      }else if(!dataTerakhir){
+        els.status.textContent='Fitur Undang Teman sedang disiapkan di server. '+
+          'Coba lagi nanti; kode undanganmu muncul di sini begitu aktif.';
+      }
+    }).catch(function(){
+      sedang=false;
+      if(!dataTerakhir){
+        els.status.textContent='Tidak bisa menghubungi server lisensi. '+
+          'Periksa internet lalu tekan Segarkan.';
+      }
+    });
+  }
+  function salin(teks,btn){
+    var selesai=function(){
+      var lama=btn.textContent;btn.textContent='Tersalin ✓';
+      setTimeout(function(){btn.textContent=lama},2000);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(teks).then(selesai).catch(function(){});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=teks;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');selesai()}catch(e){}
+      ta.remove();
+    }
+  }
+  els.salinKode.addEventListener('click',function(){
+    if(dataTerakhir)salin(dataTerakhir.code,els.salinKode)});
+  els.salinLink.addEventListener('click',function(){
+    if(dataTerakhir)salin(dataTerakhir.link,els.salinLink)});
+  if(els.segarkan)els.segarkan.addEventListener('click',function(){segarkan(true)});
+  if(els.tab)els.tab.addEventListener('click',function(){segarkan(true)});
+  if(dataTerakhir&&dataTerakhir.code)tampilkan(dataTerakhir);
+  /* Cek diam-diam sesudah aplikasi tampil: badge pemberitahuan
+     bonus tanpa mengganggu. */
+  setTimeout(function(){segarkan(false)},3500);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)segarkan(false);
+  });
+  window.__psUndang={segarkan:segarkan,data:function(){return dataTerakhir}};
+})();
+
+</script>
 </body>
 </html>
